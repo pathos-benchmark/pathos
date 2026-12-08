@@ -2,7 +2,7 @@
 
 This repository holds the materials released with the paper "PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News", a benchmark of emotional narration in long-form news written by large language models. It contains the 1,080 generated articles and the structured factual inputs they were written from, every prompt used in the study, the per-rater and consensus scores of both measurement tracks, the API call ledgers, the analysis code, and the scripts that produce the statistics and tables reported in the paper.
 
-The paper is available at https://arxiv.org/abs/2612.10880, and the project page is at https://pathos-benchmark.github.io/.
+The paper is available at https://arxiv.org/abs/2612.10880, and the project page is at https://pathos-benchmark.github.io/. The generated articles, the structured extractions and the consensus scores of both tracks are also available as tables at https://huggingface.co/datasets/pathos-benchmark/pathos.
 
 The 90 human reference articles are not included. Their publishers hold the copyright, so the repository contains an article manifest with identifiers, outlets, URLs, publication dates, topics and word counts, together with the boundaries and SHA-256 hashes of every scored segment. A reader with lawful access to an article can rebuild the segments and check them against the hashes. The offline analyses read retained numerical scores and do not require the reference texts, except for the text-dependent checks identified below.
 
@@ -158,6 +158,8 @@ python3 -B scripts/generation/run_generation.py --article HEA_001 --model gpt-5.
 `scripts/generation_evaluation/module3_aggregate.py` summarizes the GPT-5.4 and Gemini 3.1 Pro generation-quality judgments and writes their agreement summary. Run it only in a disposable copy because its two-model agreement output replaces `irr_summary.csv` there. `judge_harness.py` requires reference texts and model endpoints and is outside the offline reproduction workflow. The six-model fabrication audit results are distributed as data; the orchestration script requires external working inputs and is not included.
 
 Model calls require credentials and access to the requested endpoints, whose behavior can differ from the evaluation dates. Generation reads `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `DEEPSEEK_API_KEY`; Gemini uses Vertex AI authentication and `VERTEX_PROJECT_ID`. Segment scoring reads `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `DEEPSEEK_API_KEY`. A full K=8 scoring run needs the human texts under `data/human_articles/texts/`. `llm_judge/build_segment_corpus.py` rebuilds the segment corpus and checks its human word counts against the released BERT CSV. The GPT and Sonnet scorer and parser produce parsed scores, and the DeepSeek `run` and `parse` stages write to its experiment directory. The parsed K=8 files belong in `results/emotion_dynamics/llm_judge/` before the three-rater consensus is computed.
+
+`scripts/build_hf_dataset.py --out DIR` writes the five tables of the Hugging Face dataset from the files in this repository, using only the Python standard library: the generated articles, the reference manifest, the extractions, the distance scores and the segment-level emotion scores.
 
 ## Changes made for release
 
