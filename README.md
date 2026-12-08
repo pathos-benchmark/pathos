@@ -2,6 +2,8 @@
 
 This repository holds the materials released with the paper "PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News", a benchmark of emotional narration in long-form news written by large language models. It contains the 1,080 generated articles and the structured factual inputs they were written from, every prompt used in the study, the per-rater and consensus scores of both measurement tracks, the API call ledgers, the analysis code, and the scripts that produce the statistics and tables reported in the paper.
 
+The paper is available at https://arxiv.org/abs/2612.10880, and the project page is at https://pathos-benchmark.github.io/.
+
 The 90 human reference articles are not included. Their publishers hold the copyright, so the repository contains an article manifest with identifiers, outlets, URLs, publication dates, topics and word counts, together with the boundaries and SHA-256 hashes of every scored segment. A reader with lawful access to an article can rebuild the segments and check them against the hashes. The offline analyses read retained numerical scores and do not require the reference texts, except for the text-dependent checks identified below.
 
 `CHECKSUMS.csv` records each file's size, SHA-256 digest and part of the repository in the `package` column: `data`, `software` or `ledgers`.
@@ -174,6 +176,17 @@ The repository includes the API call ledgers of both tracks, request-free attemp
 ## Quotations in the generated articles
 
 Many generated articles, especially under Skeleton-Only, attribute quoted wording to real, named people. Unless a quotation also appears in the reference article, it was written by the model and must not be treated or circulated as a statement by that person. The fabrication audit under `results/generation_evaluation/` records these quotations for all six models.
+
+## Citation
+
+```bibtex
+@article{wei2026pathos,
+  title   = {PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News},
+  author  = {Wei, Yushan and Chen, Yimeng and Huang, Jen-tse and Schmidhuber, J{\"u}rgen},
+  journal = {arXiv preprint arXiv:2612.10880},
+  year    = {2026}
+}
+```
 
 ## Licenses
 
